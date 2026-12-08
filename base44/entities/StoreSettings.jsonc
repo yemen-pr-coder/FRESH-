@@ -1,1 +1,72 @@
-
+{
+  "name": "StoreSettings",
+  "type": "object",
+  "properties": {
+    "storeName": {
+      "type": "string",
+      "description": "Public store name shown to customers"
+    },
+    "logo": {
+      "type": "string",
+      "description": "Store logo image URL"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Support phone number"
+    },
+    "email": {
+      "type": "string",
+      "description": "Support email address"
+    },
+    "addressLine": {
+      "type": "string",
+      "description": "Store address line"
+    },
+    "openingHours": {
+      "type": "string",
+      "description": "Human-readable opening hours"
+    },
+    "isOpen": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the store is currently accepting orders"
+    },
+    "minOrderHalalas": {
+      "type": "number",
+      "description": "Minimum order value in halalas (1 SAR = 100 halalas)"
+    },
+    "deliveryFeeHalalas": {
+      "type": "number",
+      "description": "Standard delivery fee in halalas"
+    },
+    "freeDeliveryOverHalalas": {
+      "type": "number",
+      "description": "Order subtotal (halalas) at or above which delivery is free. 0 disables the free tier."
+    },
+    "updatedBy": {
+      "type": "string",
+      "description": "Admin user id that last saved the settings"
+    }
+  },
+  "required": [
+    "storeName"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
